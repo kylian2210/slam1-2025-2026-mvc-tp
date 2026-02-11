@@ -49,6 +49,8 @@ class Router
         $controller->$methodName();
     }
 
+
+
     public function dispatch(string $uri, string $httpMethod): void
     {
         foreach ($this->routes as $route) {
@@ -57,5 +59,13 @@ class Router
                 return;
             }
         }
-    }
+
+    $content = "<h1>Erreur 404 - Page non trouvée</h1>";
+    $content .= "<p>La page demandée <strong>$uri</strong> n'existe pas.</p>";
+    $content .= "<p><a href=''>Retour à l'accueil</a></p>";
+
+    $response = new Response($content, 404);
+    $response->send();
 }
+}
+

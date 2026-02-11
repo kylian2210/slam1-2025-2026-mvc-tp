@@ -28,4 +28,47 @@ class Controller
     {
         $this->database = $database;
     }
+    protected function redirect(string $url, int $statusCode = 302): void
+    {
+        header("Location: $url", true, $statusCode);
+        exit;
+    }
+
+    protected function addFlash(string $type, string $message): void
+    {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
+        if (!isset($_SESSION['flash_messages'])) {
+            $_SESSION['flash_messages'] = [];
+        }
+
+        if (!isset($_SESSION['flash_messages'][$type])) {
+            $_SESSION['flash_messages'][$type] = [];
+        }
+
+        $_SESSION['flash_messages'][$type][] = $message;
+    }
+    protected function getFlashes(?string $type = null): array
+    {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
+
+        if (!isset($_SESSION['flash_messages'])) {
+            return [];
+        }
+
+
+        if ($type === null) {
+            $messages = $_SESSION['flash_messages'];
+            return $messages;
+        }
+
+        $typeMessages = $_SESSION['flash_messages'][$type];
+
+        return [];
+    }
 }
