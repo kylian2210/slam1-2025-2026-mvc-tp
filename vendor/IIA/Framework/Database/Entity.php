@@ -68,7 +68,6 @@ class Entity
             $whereClauses = [];
             foreach ($conditions as $field => $value) {
                 if (is_array($value)) {
-                    // Support des opérateurs: ['field' => ['>', 100]]
                     $operator = $value[0];
                     $val = $value[1];
                     $whereClauses[] = "$field $operator :$field";
